@@ -8,178 +8,138 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon-192.png" />
   <style>
-    :root{
-      --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
-      --accent:#111827; --soft:#eef2ff; --ok:#ecfdf5; --ok-ink:#065f46;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-    .wrap{max-width:980px;margin:0 auto;padding:16px}
-    .hero,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 12px rgba(15,23,42,.04)}
-    .hero{padding:20px;margin-bottom:16px}
-    h1{margin:0;font-size:clamp(28px,5vw,40px)}
-    .sub{color:var(--muted);margin-top:8px;line-height:1.45}
-    .grid{display:grid;grid-template-columns:1fr;gap:16px}
-    @media(min-width:900px){.grid{grid-template-columns:320px 1fr}}
-    .card{padding:16px}
-    .row{display:flex;gap:8px;flex-wrap:wrap}
-    .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:12px 14px;border-radius:16px;font-weight:600;cursor:pointer}
-    .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-    .btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-    .btn.small{padding:9px 11px;border-radius:14px;font-size:14px}
+    :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#111827;--ok:#ecfdf5;--ok-ink:#065f46}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:980px;margin:0 auto;padding:16px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 12px rgba(15,23,42,.04)}
+    .hero{padding:20px;margin-bottom:16px} h1{margin:0;font-size:clamp(28px,5vw,40px)} .sub{color:var(--muted);margin-top:8px;line-height:1.45}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:900px){.grid{grid-template-columns:320px 1fr}}
+    .card{padding:16px}.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:12px 14px;border-radius:16px;font-weight:600;cursor:pointer}
+    .btn.primary,.btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.small{padding:9px 11px;border-radius:14px;font-size:14px}
     .day{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
-    .muted{color:var(--muted)}
-    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f5f9;color:var(--ink);font-size:12px;font-weight:700}
-    .timer{font-size:54px;font-weight:800;letter-spacing:-.03em}
-    .center{text-align:center}
-    .progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-    .bar{height:100%;background:#0f172a;width:0%}
-    .block{padding:18px;border:1px solid var(--line);border-radius:20px}
-    .note{font-size:13px;color:var(--muted)}
-    .ok{background:var(--ok);color:var(--ok-ink);border:1px solid #a7f3d0;padding:14px;border-radius:16px}
-    .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-    .hidden{display:none}
-    textarea,input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit}
+    .muted{color:var(--muted)} .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f5f9;color:var(--ink);font-size:12px;font-weight:700}
+    .timer{font-size:54px;font-weight:800;letter-spacing:-.03em}.center{text-align:center}.progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}.bar{height:100%;background:#0f172a;width:0%}
+    .block{padding:18px;border:1px solid var(--line);border-radius:20px}.note{font-size:13px;color:var(--muted)}.ok{background:var(--ok);color:var(--ok-ink);border:1px solid #a7f3d0;padding:14px;border-radius:16px}
+    .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.hidden{display:none} textarea,input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit}
     .log-item{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <h1>Alex FitCoach</h1>
-      <div class="sub">Geführtes Training für Laufen und Kraft. Sprachansagen, Timer, adaptive Pausen über Live-Feedback und ein PWA-Testlauf direkt auf deinem Android-Handy.</div>
-      <div class="row" style="margin-top:12px">
-        <span class="pill">Ziel: fitter + definierter</span>
-        <span class="pill">Fokus: Erholung + Oberkörper</span>
-      </div>
+<div class="wrap">
+  <div class="hero">
+    <h1>Alex FitCoach</h1>
+    <div class="sub">Geführtes Training für Laufen und Kraft. Sprachansagen, Timer, adaptive Pausen über Live-Feedback und eine schnellere, direktere Coach-Stimme.</div>
+    <div class="row" style="margin-top:12px">
+      <span class="pill">Ziel: fitter + definierter</span>
+      <span class="pill">Fokus: Erholung + Oberkörper</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">Wochenplan</h3>
+      <div id="week"></div>
+      <div class="note">Tippe auf „Wechseln“, um den Tagstyp weiterzuschalten.</div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3 style="margin-top:0">Wochenplan</h3>
-        <div id="week"></div>
-        <div class="note">Tippe auf „Wechseln“, um den Tagstyp weiterzuschalten.</div>
+    <div>
+      <div class="tabs">
+        <button class="btn active" data-tab="run">Lauf</button>
+        <button class="btn" data-tab="strength">Kraft</button>
+        <button class="btn" data-tab="log">Log</button>
       </div>
 
-      <div>
-        <div class="tabs">
-          <button class="btn active" data-tab="run">Lauf</button>
-          <button class="btn" data-tab="strength">Kraft</button>
-          <button class="btn" data-tab="log">Log</button>
-        </div>
-
-        <div id="tab-run" class="tab-pane">
-          <div class="card" style="margin-bottom:12px">
-            <div class="row" id="runPlanButtons"></div>
+      <div id="tab-run" class="tab-pane">
+        <div class="card" style="margin-bottom:12px"><div class="row" id="runPlanButtons"></div></div>
+        <div id="runner"></div>
+      </div>
+      <div id="tab-strength" class="tab-pane hidden">
+        <div class="card" style="margin-bottom:12px"><div class="row" id="strengthPlanButtons"></div></div>
+        <div id="strengthRunner"></div>
+      </div>
+      <div id="tab-log" class="tab-pane hidden">
+        <div class="card">
+          <h3 style="margin-top:0">Trainingslog</h3>
+          <div class="row">
+            <input id="logDate" type="date" />
+            <input id="logSession" placeholder="Einheit, z. B. Coach-Run oder Push" />
           </div>
-          <div id="runner"></div>
-        </div>
-
-        <div id="tab-strength" class="tab-pane hidden">
-          <div class="card" style="margin-bottom:12px">
-            <div class="row" id="strengthPlanButtons"></div>
-          </div>
-          <div id="strengthRunner"></div>
-        </div>
-
-        <div id="tab-log" class="tab-pane hidden">
-          <div class="card">
-            <h3 style="margin-top:0">Trainingslog</h3>
-            <div class="row">
-              <input id="logDate" type="date" />
-              <input id="logSession" placeholder="Einheit, z. B. Coach-Run oder Push" />
-            </div>
-            <div style="margin-top:8px"><textarea id="logNote" rows="4" placeholder="Kurz notieren: Gefühl, Wiederholungen, Pace, Puls etc."></textarea></div>
-            <div class="row" style="margin-top:10px">
-              <button class="btn primary" id="saveLog">Eintrag speichern</button>
-            </div>
-            <div id="logs" style="margin-top:14px"></div>
-          </div>
+          <div style="margin-top:8px"><textarea id="logNote" rows="4" placeholder="Kurz notieren: Gefühl, Wiederholungen, Pace, Puls etc."></textarea></div>
+          <div class="row" style="margin-top:10px"><button class="btn primary" id="saveLog">Eintrag speichern</button></div>
+          <div id="logs" style="margin-top:14px"></div>
         </div>
       </div>
     </div>
   </div>
+</div>
 
 <script>
 const strengthPlans = {
-  push: {
-    id:'push', title:'Kraft A – Push + Core', subtitle:'Brust, Schulter, Trizeps, Core', defaultRest:75,
-    exercises:[
-      { name:'Liegestütze', sets:3, reps:'max - 1', notes:'Sauber, Brust tief, Körperspannung halten.'},
-      { name:'Schrägbankdrücken KH', sets:4, reps:'12-20', notes:'3 Sek. ablassen, oben kontrolliert.'},
-      { name:'Schulterdrücken', sets:3, reps:'12-20', notes:'Sitzend oder stehend, kein Schwung.'},
-      { name:'Dips am Stuhl', sets:3, reps:'10-20', notes:'Ellbogen kontrolliert, Schultern tief.'},
-      { name:'Plank', sets:3, reps:'30-60 Sek.', notes:'Bauch fest, kein Hohlkreuz.'}
-    ]
-  },
-  pull: {
-    id:'pull', title:'Kraft B – Pull + Beine', subtitle:'Rücken, Bizeps, Beine, Bauch', defaultRest:75,
-    exercises:[
-      { name:'Rudern KH / SZ', sets:4, reps:'12-20', notes:'Schulterblätter aktiv nach hinten.'},
-      { name:'Bizeps-Curls SZ', sets:3, reps:'12-20', notes:'Sauber, kein Reißen.'},
-      { name:'Ausfallschritte', sets:3, reps:'10-15 je Bein', notes:'Langsam, stabil, Knie kontrollieren.'},
-      { name:'Kniebeugen', sets:3, reps:'15-25', notes:'3 Sek. runter, sauber hoch.'},
-      { name:'Crunches / Dead Bug', sets:3, reps:'15-25', notes:'Rumpfspannung vor Tempo.'}
-    ]
-  }
+  push:{id:'push',title:'Kraft A – Push + Core',subtitle:'Brust, Schulter, Trizeps, Core',defaultRest:75,exercises:[
+    {name:'Liegestütze',sets:3,reps:'max - 1',notes:'Sauber, Brust tief, Körperspannung halten.'},
+    {name:'Schrägbankdrücken KH',sets:4,reps:'12-20',notes:'3 Sek. ablassen, oben kontrolliert.'},
+    {name:'Schulterdrücken',sets:3,reps:'12-20',notes:'Sitzend oder stehend, kein Schwung.'},
+    {name:'Dips am Stuhl',sets:3,reps:'10-20',notes:'Ellbogen kontrolliert, Schultern tief.'},
+    {name:'Plank',sets:3,reps:'30-60 Sek.',notes:'Bauch fest, kein Hohlkreuz.'}
+  ]},
+  pull:{id:'pull',title:'Kraft B – Pull + Beine',subtitle:'Rücken, Bizeps, Beine, Bauch',defaultRest:75,exercises:[
+    {name:'Rudern KH / SZ',sets:4,reps:'12-20',notes:'Schulterblätter aktiv nach hinten.'},
+    {name:'Bizeps-Curls SZ',sets:3,reps:'12-20',notes:'Sauber, kein Reißen.'},
+    {name:'Ausfallschritte',sets:3,reps:'10-15 je Bein',notes:'Langsam, stabil, Knie kontrollieren.'},
+    {name:'Kniebeugen',sets:3,reps:'15-25',notes:'3 Sek. runter, sauber hoch.'},
+    {name:'Crunches / Dead Bug',sets:3,reps:'15-25',notes:'Rumpfspannung vor Tempo.'}
+  ]}
 };
 
 const runPlans = {
-  interval: {
-    id:'interval', title:'Intervalllauf', subtitle:'Für Erholung zwischen Sprints',
-    blocks:[
-      { label:'Warm-up', seconds:300, cue:'Locker anlaufen oder flott gehen.' },
-      ...Array.from({length:8}).flatMap((_,i)=>[
-        { label:`Runde ${i+1} – schnell`, seconds:30, cue:'Hart laufen, aber nicht blind sprinten.'},
-        { label:`Runde ${i+1} – locker`, seconds:90, cue:'Gehen oder sehr locker traben.'}
-      ]),
-      { label:'Cool-down', seconds:300, cue:'Locker auslaufen.'}
-    ]
-  },
-  easy: {
-    id:'easy', title:'Lockerer 4,4 km Lauf', subtitle:'Grundlagenausdauer',
-    blocks:[
-      { label:'Start', seconds:60, cue:'Locker anlaufen. Tempo so, dass du reden könntest.'},
-      { label:'Lauf', seconds:1800, cue:'Einfach sauber durchziehen. Kein Heldentempo.'},
-      { label:'Finish', seconds:60, cue:'Kurz ausgehen, Atmung beruhigen.'}
-    ]
-  },
-  guided44: {
-    id:'guided44', title:'Geführter 4,4 km Coach-Run', subtitle:'Sprachcoaching für deinen Morgenlauf',
-    blocks:[
-      { label:'Startphase', seconds:180, cue:'Nur ankommen. Schultern locker. Kein Heldentempo.' },
-      { label:'Rhythmus finden', seconds:300, cue:'Atmung ruhig halten. Du musst noch sprechen können.' },
-      { label:'Stabilisieren', seconds:360, cue:'Nicht ziehen. Gleichmäßig bleiben. Schritte ruhig setzen.' },
-      { label:'Mentale Mitte', seconds:360, cue:'Jetzt arbeitet der Kopf. Weiter sauber, nicht diskutieren.' },
-      { label:'Arbeiten', seconds:360, cue:'Sauberer Zug nach vorn, aber locker bleiben.' },
-      { label:'Schlussteil', seconds:240, cue:'Wenn du dich gut fühlst, minimal steigern. Sonst ruhig zu Ende laufen.' },
-      { label:'Cool-down', seconds:120, cue:'Gehen. Atmung runterbringen. Stark.' }
-    ]
-  }
+  interval:{id:'interval',title:'Intervalllauf',subtitle:'Für Erholung zwischen Sprints',blocks:[
+    {label:'Warm-up',seconds:300,cue:'Locker anlaufen oder flott gehen.'},
+    ...Array.from({length:8}).flatMap((_,i)=>[
+      {label:`Runde ${i+1} – schnell`,seconds:30,cue:'Hart laufen, aber nicht blind sprinten.'},
+      {label:`Runde ${i+1} – locker`,seconds:90,cue:'Gehen oder sehr locker traben.'}
+    ]),
+    {label:'Cool-down',seconds:300,cue:'Locker auslaufen.'}
+  ]},
+  easy:{id:'easy',title:'Lockerer 4,4 km Lauf',subtitle:'Grundlagenausdauer',blocks:[
+    {label:'Start',seconds:60,cue:'Locker anlaufen. Tempo so, dass du reden könntest.'},
+    {label:'Lauf',seconds:1800,cue:'Einfach sauber durchziehen. Kein Heldentempo.'},
+    {label:'Finish',seconds:60,cue:'Kurz ausgehen, Atmung beruhigen.'}
+  ]},
+  guided44:{id:'guided44',title:'Geführter 4,4 km Coach-Run',subtitle:'Sprachcoaching für deinen Morgenlauf',blocks:[
+    {label:'Startphase',seconds:180,cue:'Nur ankommen. Schultern locker. Kein Heldentempo.'},
+    {label:'Rhythmus finden',seconds:300,cue:'Atmung ruhig halten. Du musst noch sprechen können.'},
+    {label:'Stabilisieren',seconds:360,cue:'Nicht ziehen. Gleichmäßig bleiben. Schritte ruhig setzen.'},
+    {label:'Mentale Mitte',seconds:360,cue:'Jetzt arbeitet der Kopf. Weiter sauber, nicht diskutieren.'},
+    {label:'Arbeiten',seconds:360,cue:'Sauberer Zug nach vorn, aber locker bleiben.'},
+    {label:'Schlussteil',seconds:240,cue:'Wenn du dich gut fühlst, minimal steigern. Sonst ruhig zu Ende laufen.'},
+    {label:'Cool-down',seconds:120,cue:'Gehen. Atmung runterbringen. Stark.'}
+  ]}
 };
 
 const defaultWeek = [
-  { day:'Montag', type:'run', planId:'interval' },
-  { day:'Dienstag', type:'strength', planId:'push' },
-  { day:'Mittwoch', type:'rest', planId:null },
-  { day:'Donnerstag', type:'run', planId:'guided44' },
-  { day:'Freitag', type:'strength', planId:'pull' },
-  { day:'Samstag', type:'optional', planId:null },
-  { day:'Sonntag', type:'family', planId:null }
+  {day:'Montag',type:'run',planId:'interval'},
+  {day:'Dienstag',type:'strength',planId:'push'},
+  {day:'Mittwoch',type:'rest',planId:null},
+  {day:'Donnerstag',type:'run',planId:'guided44'},
+  {day:'Freitag',type:'strength',planId:'pull'},
+  {day:'Samstag',type:'optional',planId:null},
+  {day:'Sonntag',type:'family',planId:null}
 ];
-
 const types = ['run','strength','rest','optional','family'];
-
-const store = {
-  get(key, fallback){ try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
-  set(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
-};
+const store = { get:(k,f)=>{try{return JSON.parse(localStorage.getItem(k)) ?? f}catch{return f}}, set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)) };
 
 function speak(text){
   if(!('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'de-DE';
-  u.rate = 1;
+  const voices = speechSynthesis.getVoices();
+  const preferred =
+    voices.find(v => /de-DE|de_DE/i.test(v.lang) && /google|samsung|female/i.test(String(v.name))) ||
+    voices.find(v => /de-DE|de_DE/i.test(v.lang)) ||
+    voices[0];
+  if(preferred) u.voice = preferred;
+  u.lang = preferred?.lang || 'de-DE';
+  u.rate = 1.18;
+  u.pitch = 1.08;
+  u.volume = 1;
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
@@ -187,178 +147,99 @@ function fmt(sec){ const m=Math.floor(sec/60); const s=sec%60; return `${m}:${St
 
 class Runner {
   constructor(mount, session, kind){
-    this.mount = mount;
-    this.session = session;
-    this.kind = kind;
-    this.coachStyle = store.get('fitcoach_coach_style', 'klar');
-    this.rpeMode = store.get('fitcoach_rpe_mode', true);
-    this.voice = store.get('fitcoach_voice', true);
-    this.adaptiveRest = 0;
-    this.lastFeedback = '';
-    this.index = 0;
-    this.running = false;
-    this.finished = false;
-    this.lastMidCue = '';
-    this.build();
+    this.mount=mount; this.session=session; this.kind=kind;
+    this.coachStyle=store.get('fitcoach_coach_style','klar');
+    this.rpeMode=store.get('fitcoach_rpe_mode',true);
+    this.voice=store.get('fitcoach_voice',true);
+    this.adaptiveRest=0; this.lastFeedback=''; this.index=0; this.running=false; this.finished=false; this.lastMidCue='';
+    this.timeLeft=this.sequence[0]?.seconds || 0;
+    this.render();
   }
-  coachingLine(baseCue, isWork){
+  coachingLine(baseCue,isWork){
     const map = {
-      klar: isWork ? 'Sauber bleiben. Nicht überziehen.' : 'Runterkommen. Atmung kontrollieren.',
-      hart: isWork ? 'Jetzt arbeiten. Nicht weich werden.' : 'Schnell sammeln. Gleich wieder liefern.',
-      ruhig: isWork ? 'Locker und stabil. Rhythmus hält dich.' : 'Ruhig werden. Luft zurückholen.'
+      klar: isWork ? 'Sauber bleiben. Zug halten.' : 'Runterkommen. Luft sammeln.',
+      hart: isWork ? 'Jetzt arbeiten. Nicht nachlassen.' : 'Sammeln. Gleich wieder Druck machen.',
+      ruhig: isWork ? 'Locker und stabil. Rhythmus halten.' : 'Ruhig werden. Atmung zurückholen.'
     };
     return `${baseCue} ${map[this.coachStyle] || ''}`.trim();
   }
   get sequence(){
-    if(this.kind === 'run'){
-      return this.session.blocks.map(b => ({...b, isWork:true, cue:this.coachingLine(b.cue, true)}));
-    }
+    if(this.kind === 'run') return this.session.blocks.map(b => ({...b,isWork:true,cue:this.coachingLine(b.cue,true)}));
     const items = [];
     this.session.exercises.forEach((ex, exIndex)=>{
       for(let set=1; set<=ex.sets; set++){
-        items.push({
-          label:`${ex.name} – Satz ${set}/${ex.sets}`,
-          cue:this.coachingLine(`${ex.reps}. ${ex.notes}`, true),
-          seconds:45,
-          isWork:true
-        });
+        items.push({label:`${ex.name} – Satz ${set}/${ex.sets}`,cue:this.coachingLine(`${ex.reps}. ${ex.notes}`,true),seconds:45,isWork:true});
         if(!(exIndex===this.session.exercises.length-1 && set===ex.sets)){
-          items.push({
-            label:'Pause',
-            cue:this.coachingLine('Atmen, lockern, dann sauber weiter.', false),
-            seconds:this.session.defaultRest + this.adaptiveRest,
-            isWork:false
-          });
+          items.push({label:'Pause',cue:this.coachingLine('Atmen, lockern, dann sauber weiter.',false),seconds:this.session.defaultRest + this.adaptiveRest,isWork:false});
         }
       }
     });
     return items;
   }
-  build(){
-    this.timeLeft = this.sequence[0]?.seconds || 0;
-    this.render();
-  }
   current(){ return this.sequence[this.index]; }
-  start(){
-    if(this.running || this.finished) return;
-    this.running = true;
-    this.speakCurrent();
-    this.tickHandle = setInterval(()=>this.tick(), 1000);
-    this.render();
-  }
-  pause(){
-    this.running = false;
-    clearInterval(this.tickHandle);
-    this.render();
-  }
-  reset(){
-    this.pause();
-    this.adaptiveRest = 0;
-    this.lastFeedback = '';
-    this.finished = false;
-    this.index = 0;
-    this.timeLeft = this.sequence[0]?.seconds || 0;
-    this.lastMidCue = '';
-    this.render();
-  }
-  next(){
-    if(this.index < this.sequence.length - 1){
-      this.index++;
-      this.timeLeft = this.sequence[this.index].seconds;
-      this.lastMidCue = '';
-      this.speakCurrent();
-      this.render();
-    }
-  }
-  speakCurrent(){
-    if(this.voice && this.current()) speak(`${this.current().label}. ${this.current().cue}`);
-  }
+  start(){ if(this.running || this.finished) return; this.running=true; this.speakCurrent(); this.tickHandle=setInterval(()=>this.tick(),1000); this.render(); }
+  pause(){ this.running=false; clearInterval(this.tickHandle); this.render(); }
+  reset(){ this.pause(); this.adaptiveRest=0; this.lastFeedback=''; this.finished=false; this.index=0; this.timeLeft=this.sequence[0]?.seconds || 0; this.lastMidCue=''; this.render(); }
+  next(){ if(this.index < this.sequence.length - 1){ this.index++; this.timeLeft=this.sequence[this.index].seconds; this.lastMidCue=''; this.speakCurrent(); this.render(); } }
+  speakCurrent(){ if(this.voice && this.current()) speak(`${this.current().label}. ${this.current().cue}`); }
   applyFeedback(type){
-    this.lastFeedback = type;
-    if(type === 'zu_hart'){
-      this.adaptiveRest = Math.min(this.adaptiveRest + 15, 60);
-      if(this.voice) speak('Verstanden. Nächste Pause wird verlängert. Tempo leicht kontrollieren.');
-    } else if(type === 'zu_leicht'){
-      this.adaptiveRest = Math.max(this.adaptiveRest - 10, 0);
-      if(this.voice) speak('Verstanden. Etwas straffer weiter. Sauber bleiben.');
-    } else {
-      if(this.voice) speak('Passt. Genau so weiter.');
-    }
+    this.lastFeedback=type;
+    if(type==='zu_hart'){ this.adaptiveRest=Math.min(this.adaptiveRest+15,60); if(this.voice) speak('Verstanden. Nächste Pause wird verlängert. Tempo leicht kontrollieren.'); }
+    else if(type==='zu_leicht'){ this.adaptiveRest=Math.max(this.adaptiveRest-10,0); if(this.voice) speak('Verstanden. Etwas straffer weiter. Sauber bleiben.'); }
+    else { if(this.voice) speak('Passt. Genau so weiter.'); }
     this.render();
   }
   tick(){
     if(!this.running || this.finished) return;
     if(this.timeLeft > 0) this.timeLeft--;
-    const current = this.current();
+    const current=this.current();
     if(current){
-      const checkpoint = this.kind === 'run' ? Math.floor(current.seconds * 0.5) : 15;
-      if(this.voice && this.timeLeft === checkpoint && this.lastMidCue !== `${this.index}-${checkpoint}`){
-        const midCue = current.isWork === false
-          ? 'Atmung senken. Gleich sauber weiter.'
-          : this.kind === 'run'
-            ? 'Rhythmus halten. Nicht hetzen.'
-            : 'Spannung halten. Sauber zu Ende.';
+      const checkpoint=this.kind==='run' ? Math.floor(current.seconds*0.5) : 15;
+      if(this.voice && this.timeLeft===checkpoint && this.lastMidCue !== `${this.index}-${checkpoint}`){
+        const midCue = current.isWork===false ? 'Luft runter. Gleich wieder sauber liefern.' : this.kind==='run' ? 'Rhythmus halten. Nicht weich werden.' : 'Spannung halten. Satz sauber beenden.';
         speak(midCue);
         this.lastMidCue = `${this.index}-${checkpoint}`;
       }
     }
-    if(this.timeLeft === 0){
-      if(this.index >= this.sequence.length - 1){
-        this.finished = true;
-        this.pause();
-        if(this.voice) speak('Training abgeschlossen. Stark durchgezogen.');
-      } else {
-        this.index++;
-        this.timeLeft = this.sequence[this.index].seconds;
-        this.lastMidCue = '';
-        this.speakCurrent();
-      }
+    if(this.timeLeft===0){
+      if(this.index >= this.sequence.length - 1){ this.finished=true; this.pause(); if(this.voice) speak('Training abgeschlossen. Stark durchgezogen.'); }
+      else { this.index++; this.timeLeft=this.sequence[this.index].seconds; this.lastMidCue=''; this.speakCurrent(); }
     }
     this.render();
   }
-  setCoachStyle(v){ this.coachStyle = v; store.set('fitcoach_coach_style', v); this.render(); }
-  setVoice(v){ this.voice = v; store.set('fitcoach_voice', v); this.render(); }
-  setRpeMode(v){ this.rpeMode = v; store.set('fitcoach_rpe_mode', v); this.render(); }
+  setCoachStyle(v){ this.coachStyle=v; store.set('fitcoach_coach_style',v); this.render(); }
+  setVoice(v){ this.voice=v; store.set('fitcoach_voice',v); this.render(); }
+  setRpeMode(v){ this.rpeMode=v; store.set('fitcoach_rpe_mode',v); this.render(); }
   render(){
-    const cur = this.current();
-    const progress = this.sequence.length
-      ? ((this.index + (cur ? (cur.seconds - this.timeLeft) / cur.seconds : 0)) / this.sequence.length) * 100
-      : 0;
+    const cur=this.current();
+    const progress=this.sequence.length ? ((this.index + (cur ? (cur.seconds - this.timeLeft)/cur.seconds : 0))/this.sequence.length)*100 : 0;
     this.mount.innerHTML = `
       <div class="card">
         <div class="row" style="justify-content:space-between;align-items:center">
-          <div>
-            <h3 style="margin:0">${this.session.title}</h3>
-            <div class="muted" style="margin-top:4px">${this.session.subtitle}</div>
-          </div>
-          <span class="pill">${this.kind === 'run' ? 'Lauf' : 'Kraft'}</span>
+          <div><h3 style="margin:0">${this.session.title}</h3><div class="muted" style="margin-top:4px">${this.session.subtitle}</div></div>
+          <span class="pill">${this.kind==='run'?'Lauf':'Kraft'}</span>
         </div>
-
         <div class="row" style="margin-top:14px">
           <button class="btn small ${this.coachStyle==='klar'?'active':''}" data-action="style" data-value="klar">Coach klar</button>
           <button class="btn small ${this.coachStyle==='hart'?'active':''}" data-action="style" data-value="hart">Coach hart</button>
           <button class="btn small ${this.coachStyle==='ruhig'?'active':''}" data-action="style" data-value="ruhig">Coach ruhig</button>
           <button class="btn small ${this.rpeMode?'active':''}" data-action="rpe">${this.rpeMode ? 'Feedback an' : 'Feedback aus'}</button>
         </div>
-
         <div class="progress" style="margin-top:14px"><div class="bar" style="width:${progress}%"></div></div>
-
         <div class="block center" style="margin-top:14px">
           <div class="muted">Aktueller Block</div>
           <div style="font-size:28px;font-weight:700;margin-top:4px">${cur?.label || '-'}</div>
           <div class="timer">${fmt(this.timeLeft)}</div>
           <div class="sub">${cur?.cue || ''}</div>
-          ${this.adaptiveRest > 0 ? `<div class="note" style="margin-top:8px;color:#a16207">Adaptive Pausenverlängerung aktiv: +${this.adaptiveRest} Sek.</div>` : ''}
+          ${this.adaptiveRest>0 ? `<div class="note" style="margin-top:8px;color:#a16207">Adaptive Pausenverlängerung aktiv: +${this.adaptiveRest} Sek.</div>` : ''}
         </div>
-
         <div class="row" style="margin-top:14px">
           <button class="btn primary" data-action="start">Start</button>
           <button class="btn" data-action="pause">Pause</button>
           <button class="btn" data-action="reset">Reset</button>
           <button class="btn" data-action="next">Weiter</button>
-          <button class="btn ${this.voice?'active':''}" data-action="voice">Stimme ${this.voice ? 'an' : 'aus'}</button>
+          <button class="btn ${this.voice?'active':''}" data-action="voice">Stimme ${this.voice?'an':'aus'}</button>
         </div>
-
         ${this.rpeMode && this.running ? `
           <div class="block" style="margin-top:14px">
             <div style="font-weight:700;margin-bottom:8px">Live-Feedback für intelligentes Coaching</div>
@@ -367,23 +248,21 @@ class Runner {
               <button class="btn ${this.lastFeedback==='passt'?'active':''}" data-action="feedback" data-value="passt">Passt</button>
               <button class="btn ${this.lastFeedback==='zu_hart'?'active':''}" data-action="feedback" data-value="zu_hart">Zu hart</button>
             </div>
-            <div class="note" style="margin-top:8px">Die App passt Pausen und Ansagen an, ohne Galaxy-Watch-Kopplung. Das ist die schnellste robuste Lösung.</div>
+            <div class="note" style="margin-top:8px">Ohne Uhr-Anbindung, aber schneller und robuster.</div>
           </div>` : ''}
-
         ${this.finished ? `<div class="ok" style="margin-top:14px">Einheit abgeschlossen. Genau so muss das aussehen.</div>` : ''}
-      </div>
-    `;
+      </div>`;
     this.mount.querySelectorAll('[data-action]').forEach(el => {
       el.onclick = () => {
         const action = el.dataset.action;
-        if(action === 'start') this.start();
-        if(action === 'pause') this.pause();
-        if(action === 'reset') this.reset();
-        if(action === 'next') this.next();
-        if(action === 'voice') this.setVoice(!this.voice);
-        if(action === 'style') this.setCoachStyle(el.dataset.value);
-        if(action === 'rpe') this.setRpeMode(!this.rpeMode);
-        if(action === 'feedback') this.applyFeedback(el.dataset.value);
+        if(action==='start') this.start();
+        if(action==='pause') this.pause();
+        if(action==='reset') this.reset();
+        if(action==='next') this.next();
+        if(action==='voice') this.setVoice(!this.voice);
+        if(action==='style') this.setCoachStyle(el.dataset.value);
+        if(action==='rpe') this.setRpeMode(!this.rpeMode);
+        if(action==='feedback') this.applyFeedback(el.dataset.value);
       };
     });
   }
@@ -392,112 +271,38 @@ class Runner {
 let week = store.get('fitcoach_week', defaultWeek);
 let selectedRun = 'guided44';
 let selectedStrength = 'push';
-let runRunner, strengthRunner;
 
 function renderWeek(){
-  const el = document.getElementById('week');
-  el.innerHTML = week.map((item, idx)=>`
-    <div class="day">
-      <div>
-        <div style="font-weight:700">${item.day}</div>
-        <div class="muted">${item.type === 'run' ? 'Lauf' : item.type === 'strength' ? 'Kraft' : item.type}</div>
-      </div>
-      <button class="btn small" data-idx="${idx}">Wechseln</button>
-    </div>
-  `).join('');
-  el.querySelectorAll('button[data-idx]').forEach(btn=>{
-    btn.onclick = ()=>{
-      const idx = +btn.dataset.idx;
-      const current = week[idx].type;
-      const nextType = types[(types.indexOf(current)+1)%types.length];
-      week[idx] = { ...week[idx], type: nextType, planId: nextType === 'run' ? 'guided44' : nextType === 'strength' ? 'push' : null };
-      store.set('fitcoach_week', week);
-      renderWeek();
-    };
-  });
+  const el=document.getElementById('week');
+  el.innerHTML=week.map((item,idx)=>`<div class="day"><div><div style="font-weight:700">${item.day}</div><div class="muted">${item.type==='run'?'Lauf':item.type==='strength'?'Kraft':item.type}</div></div><button class="btn small" data-idx="${idx}">Wechseln</button></div>`).join('');
+  el.querySelectorAll('button[data-idx]').forEach(btn=>btn.onclick=()=>{ const idx=+btn.dataset.idx; const current=week[idx].type; const nextType=types[(types.indexOf(current)+1)%types.length]; week[idx]={...week[idx],type:nextType,planId:nextType==='run'?'guided44':nextType==='strength'?'push':null}; store.set('fitcoach_week',week); renderWeek(); });
 }
-
 function renderPlanButtons(){
-  const runWrap = document.getElementById('runPlanButtons');
-  runWrap.innerHTML = Object.values(runPlans).map(plan=>`
-    <button class="btn ${selectedRun===plan.id?'active':''}" data-run="${plan.id}">${plan.title}</button>
-  `).join('');
-  runWrap.querySelectorAll('[data-run]').forEach(btn=>{
-    btn.onclick = ()=>{ selectedRun = btn.dataset.run; renderPlanButtons(); mountRunners(); };
-  });
-
-  const strengthWrap = document.getElementById('strengthPlanButtons');
-  strengthWrap.innerHTML = Object.values(strengthPlans).map(plan=>`
-    <button class="btn ${selectedStrength===plan.id?'active':''}" data-strength="${plan.id}">${plan.title}</button>
-  `).join('');
-  strengthWrap.querySelectorAll('[data-strength]').forEach(btn=>{
-    btn.onclick = ()=>{ selectedStrength = btn.dataset.strength; renderPlanButtons(); mountRunners(); };
-  });
+  const runWrap=document.getElementById('runPlanButtons');
+  runWrap.innerHTML=Object.values(runPlans).map(plan=>`<button class="btn ${selectedRun===plan.id?'active':''}" data-run="${plan.id}">${plan.title}</button>`).join('');
+  runWrap.querySelectorAll('[data-run]').forEach(btn=>btn.onclick=()=>{ selectedRun=btn.dataset.run; renderPlanButtons(); mountRunners(); });
+  const strengthWrap=document.getElementById('strengthPlanButtons');
+  strengthWrap.innerHTML=Object.values(strengthPlans).map(plan=>`<button class="btn ${selectedStrength===plan.id?'active':''}" data-strength="${plan.id}">${plan.title}</button>`).join('');
+  strengthWrap.querySelectorAll('[data-strength]').forEach(btn=>btn.onclick=()=>{ selectedStrength=btn.dataset.strength; renderPlanButtons(); mountRunners(); });
 }
-
 function mountRunners(){
-  runRunner = new Runner(document.getElementById('runner'), runPlans[selectedRun], 'run');
-  strengthRunner = new Runner(document.getElementById('strengthRunner'), strengthPlans[selectedStrength], 'strength');
+  new Runner(document.getElementById('runner'), runPlans[selectedRun], 'run');
+  new Runner(document.getElementById('strengthRunner'), strengthPlans[selectedStrength], 'strength');
 }
-
 function setupTabs(){
-  document.querySelectorAll('[data-tab]').forEach(btn=>{
-    btn.onclick = ()=>{
-      document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tab-pane').forEach(p=>p.classList.add('hidden'));
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
-    };
-  });
+  document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tab-pane').forEach(p=>p.classList.add('hidden')); document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden'); });
 }
-
 function renderLogs(){
-  const entries = store.get('fitcoach_logbook', []);
-  const out = document.getElementById('logs');
-  out.innerHTML = entries.length ? entries.map((entry, idx)=>`
-    <div class="log-item">
-      <div style="font-weight:700">${entry.date} · ${entry.session}</div>
-      <div class="muted" style="margin-top:6px;white-space:pre-wrap">${entry.note || 'Ohne Notiz'}</div>
-      <div class="row" style="margin-top:8px">
-        <button class="btn small" data-del="${idx}">Löschen</button>
-      </div>
-    </div>
-  `).join('') : `<div class="muted">Noch keine Einträge vorhanden.</div>`;
-  out.querySelectorAll('[data-del]').forEach(btn=>{
-    btn.onclick = ()=>{
-      const entries = store.get('fitcoach_logbook', []);
-      entries.splice(+btn.dataset.del,1);
-      store.set('fitcoach_logbook', entries);
-      renderLogs();
-    };
-  });
+  const entries=store.get('fitcoach_logbook',[]);
+  const out=document.getElementById('logs');
+  out.innerHTML=entries.length ? entries.map((entry,idx)=>`<div class="log-item"><div style="font-weight:700">${entry.date} · ${entry.session}</div><div class="muted" style="margin-top:6px;white-space:pre-wrap">${entry.note || 'Ohne Notiz'}</div><div class="row" style="margin-top:8px"><button class="btn small" data-del="${idx}">Löschen</button></div></div>`).join('') : `<div class="muted">Noch keine Einträge vorhanden.</div>`;
+  out.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{ const entries=store.get('fitcoach_logbook',[]); entries.splice(+btn.dataset.del,1); store.set('fitcoach_logbook',entries); renderLogs(); });
 }
-
 function setupLogForm(){
-  document.getElementById('saveLog').onclick = ()=>{
-    const date = document.getElementById('logDate').value;
-    const session = document.getElementById('logSession').value.trim();
-    const note = document.getElementById('logNote').value.trim();
-    if(!date || !session) return;
-    const entries = store.get('fitcoach_logbook', []);
-    entries.unshift({date, session, note});
-    store.set('fitcoach_logbook', entries);
-    document.getElementById('logSession').value = '';
-    document.getElementById('logNote').value = '';
-    renderLogs();
-  };
+  document.getElementById('saveLog').onclick=()=>{ const date=document.getElementById('logDate').value; const session=document.getElementById('logSession').value.trim(); const note=document.getElementById('logNote').value.trim(); if(!date || !session) return; const entries=store.get('fitcoach_logbook',[]); entries.unshift({date,session,note}); store.set('fitcoach_logbook',entries); document.getElementById('logSession').value=''; document.getElementById('logNote').value=''; renderLogs(); };
 }
-
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-
-renderWeek();
-renderPlanButtons();
-mountRunners();
-setupTabs();
-setupLogForm();
-renderLogs();
+if('serviceWorker' in navigator){ window.addEventListener('load', ()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+renderWeek(); renderPlanButtons(); mountRunners(); setupTabs(); setupLogForm(); renderLogs();
 </script>
 </body>
 </html>
